@@ -1,0 +1,407 @@
+/* style.css  (REPLACE ENTIRE FILE WITH THIS) */
+:root {
+    --bg1: #0b0d13;
+    --bg2: #121a2a;
+    --accent: #6d5cff;
+    --accent2: #ff78be;
+    --danger: #ff3c3c;
+    --panel: rgba(0, 0, 0, .55);
+    --panel2: rgba(255, 255, 255, .08);
+    --text: #ffffff;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(900px 500px at 20% 10%, #1c2b52 0%, transparent 60%),
+        radial-gradient(900px 500px at 80% 20%, #4a1f3d 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+/* Subtle animated background (respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+    body {
+        animation: bgFloat 14s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes bgFloat {
+    0% {
+        background-position: 0% 0%, 100% 0%, 0% 0%;
+        filter: saturate(1);
+    }
+
+    100% {
+        background-position: 10% 8%, 90% 12%, 0% 0%;
+        filter: saturate(1.05);
+    }
+}
+
+/* Use dynamic viewport height on mobile (fixes black bar issue) */
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* Wrapper always fills screen */
+.game-wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+/* Soft vignette + glow behind the canvas */
+.game-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(650px 420px at 50% 40%, rgba(255, 255, 255, .10), transparent 65%),
+        radial-gradient(900px 540px at 50% 55%, rgba(109, 92, 255, .16), transparent 70%),
+        radial-gradient(900px 540px at 20% 90%, rgba(255, 120, 190, .12), transparent 70%),
+        radial-gradient(1200px 800px at 50% 100%, rgba(0, 0, 0, .35), transparent 60%);
+}
+
+/* Default (desktop): keep canvas crisp, centered */
+canvas {
+    display: block;
+    background: #f5f5f5;
+    border-radius: 18px;
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, .55),
+        0 2px 0 rgba(255, 255, 255, .05) inset;
+    outline: 1px solid rgba(255, 255, 255, .06);
+    touch-action: none;
+}
+
+/* HUD */
+.hud {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    top: calc(14px + env(safe-area-inset-top));
+    z-index: 11;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 18px;
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .35));
+    border: 1px solid rgba(255, 255, 255, .12);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+
+.hud-title {
+    font-weight: 900;
+    letter-spacing: .2px;
+}
+
+.hud-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    opacity: .85;
+}
+
+.hud-chip {
+    padding: 8px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(109, 92, 255, .22);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hud-chip:not([hidden]) {
+        animation: chipPulse 1.6s ease-in-out infinite;
+    }
+}
+
+@keyframes chipPulse {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: translateY(-1px);
+        filter: brightness(1.05);
+    }
+}
+
+/* Hint */
+.hint {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    color: var(--text);
+    font-size: 14px;
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, .12);
+    padding: 10px 12px;
+    border-radius: 14px;
+    line-height: 1.35;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.hint b {
+    background: var(--panel2);
+    padding: 2px 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .10);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, .75);
+    z-index: 9999;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-inner {
+    width: min(980px, 96vw);
+    max-height: 92vh;
+    background: rgba(15, 15, 18, .92);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    padding: 14px;
+    color: #fff;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .6);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.modal-title {
+    font-weight: 800;
+}
+
+.modal-close {
+    background: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.modal-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content img,
+.modal-content video {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 12px;
+}
+
+/* ===== MOBILE UI (joystick + buttons) ===== */
+.mobile-ui {
+    position: fixed;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+.mobile-left {
+    position: fixed;
+    left: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.mobile-right {
+    position: fixed;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    pointer-events: auto;
+}
+
+.joystick-base {
+    width: 170px;
+    height: 170px;
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .14), rgba(255, 255, 255, .06) 55%, rgba(0, 0, 0, .20) 100%);
+    border: 3px solid rgba(255, 255, 255, .16);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .joystick-base {
+        animation: joyBreath 2.6s ease-in-out infinite;
+    }
+}
+
+.joystick-base.dragging {
+    animation: none;
+    box-shadow: 0 16px 60px rgba(0, 0, 0, .45);
+}
+
+@keyframes joyBreath {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+.joystick-stick {
+    width: 78px;
+    height: 78px;
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .40), rgba(255, 120, 190, .70) 55%, rgba(109, 92, 255, .40) 100%);
+    border: 3px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .28);
+    transform: translate(0px, 0px);
+    transition: transform 80ms cubic-bezier(.2, .9, .2, 1);
+}
+
+.mobile-btn {
+    height: 54px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, .20);
+    background: rgba(0, 0, 0, .28);
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+    cursor: pointer;
+    touch-action: manipulation;
+    position: relative;
+    overflow: hidden;
+    transition: transform 120ms ease, filter 120ms ease, opacity 120ms ease;
+}
+
+.mobile-btn::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .22), transparent 55%);
+    opacity: .55;
+    pointer-events: none;
+}
+
+.mobile-btn:active {
+    transform: scale(.97);
+    filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mobile-btn.pop {
+        animation: pop 180ms ease-out;
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(.98);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.open-btn {
+    width: 120px;
+    background: linear-gradient(180deg, rgba(109, 92, 255, .55), rgba(109, 92, 255, .28));
+    border-color: rgba(170, 120, 255, .35);
+}
+
+.quit-btn {
+    width: 110px;
+    background: linear-gradient(180deg, rgba(255, 60, 60, .48), rgba(255, 60, 60, .22));
+    border-color: rgba(255, 120, 120, .30);
+}
+
+.mobile-btn:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ===== Mobile: show UI + rely on JS aspect-fit (no stretching) ===== */
+@media (max-width: 900px),
+(pointer: coarse) {
+    .mobile-ui {
+        display: block;
+    }
+
+    /* hide hint if you want more space (optional) */
+    .hint {
+        font-size: 12px;
+        opacity: 0.85;
+    }
+
+    /* Remove padding and rounding so canvas covers the whole screen */
+    .game-wrap {
+        padding: 0;
+    }
+
+    canvas {
+        /* IMPORTANT: do NOT force 100%/100% here (it stretches).
+           game.js sets an aspect-correct CSS size. */
+        border-radius: 0;
+        display: block;
+    }
+
+    /* Keep the HUD readable on small screens */
+    .hud {
+        left: 10px;
+        right: 10px;
+        top: calc(10px + env(safe-area-inset-top));
+        padding: 10px 12px;
+        border-radius: 16px;
+    }
+}

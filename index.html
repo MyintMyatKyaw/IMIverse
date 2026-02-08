@@ -1,0 +1,52 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d13" />
+    <title>Top-Down Campus Game</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- HUD (works on both desktop + mobile) -->
+    <div id="hud" class="hud" aria-hidden="false">
+        <div class="hud-left">
+            <div class="hud-title">IMIverse (Campus Walk)</div>
+            <div id="hudSub" class="hud-sub">Explore the map • WASD (desktop) or joystick (mobile)</div>
+        </div>
+        <div class="hud-right">
+            <div id="hudChip" class="hud-chip" hidden>Near a door</div>
+        </div>
+    </div>
+
+    <div class="game-wrap">
+        <canvas id="game" width="1300" height="700"></canvas>
+    </div>
+
+    <div class="hint">
+        Desktop: <b>W A S D</b> • Interact: <b>I</b> • Back: <b>Esc</b>
+    </div>
+
+    <!-- MOBILE UI: joystick + OPEN (shows near door) + QUIT (inside building) -->
+    <div id="mobile-ui" class="mobile-ui" aria-hidden="true">
+        <div class="mobile-left">
+            <!-- OPEN appears above joystick (top-left near it) -->
+            <button id="btnOpen" class="mobile-btn open-btn" disabled>OPEN</button>
+
+            <div id="joyBase" class="joystick-base">
+                <div id="joyStick" class="joystick-stick"></div>
+            </div>
+        </div>
+
+        <div class="mobile-right">
+            <button id="btnQuit" class="mobile-btn quit-btn">QUIT</button>
+        </div>
+    </div>
+
+    <script src="./game.js"></script>
+</body>
+
+</html>
